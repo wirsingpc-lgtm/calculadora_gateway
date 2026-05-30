@@ -1,0 +1,37 @@
+services:
+
+  traefik:
+    image: traefik:v3.0
+    command:
+      - --providers.file.filename=/etc/traefik/traefik_dynamic.yml
+      - --entrypoints.web.address=:80
+
+    ports:
+      - "80:80"
+
+    volumes:
+      - ./traefik_dynamic.yml:/etc/traefik/traefik_dynamic.yml
+
+  suma:
+    build: ./suma
+    container_name: suma
+    ports:
+      - "8001:8001"
+
+  resta:
+    build: ./resta
+    container_name: resta
+    ports:
+      - "8002:8002"
+
+  multiplicacion:
+    build: ./multiplicacion
+    container_name: multiplicacion
+    ports:
+      - "8003:8003"
+
+  division:
+    build: ./division
+    container_name: division
+    ports:
+      - "8004:8004"

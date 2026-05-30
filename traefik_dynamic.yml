@@ -1,0 +1,71 @@
+http:
+
+  routers:
+
+    suma:
+      rule: "PathPrefix(`/suma`)"
+      service: suma
+      middlewares:
+        - strip-suma
+
+    resta:
+      rule: "PathPrefix(`/resta`)"
+      service: resta
+      middlewares:
+        - strip-resta
+
+    multiplicacion:
+      rule: "PathPrefix(`/multiplicacion`)"
+      service: multiplicacion
+      middlewares:
+        - strip-multiplicacion
+
+    division:
+      rule: "PathPrefix(`/division`)"
+      service: division
+      middlewares:
+        - strip-division
+
+  middlewares:
+
+    strip-suma:
+      stripPrefix:
+        prefixes:
+          - "/suma"
+
+    strip-resta:
+      stripPrefix:
+        prefixes:
+          - "/resta"
+
+    strip-multiplicacion:
+      stripPrefix:
+        prefixes:
+          - "/multiplicacion"
+
+    strip-division:
+      stripPrefix:
+        prefixes:
+          - "/division"
+
+  services:
+
+    suma:
+      loadBalancer:
+        servers:
+          - url: "http://suma:8001"
+
+    resta:
+      loadBalancer:
+        servers:
+          - url: "http://resta:8002"
+
+    multiplicacion:
+      loadBalancer:
+        servers:
+          - url: "http://multiplicacion:8003"
+
+    division:
+      loadBalancer:
+        servers:
+          - url: "http://division:8004"
